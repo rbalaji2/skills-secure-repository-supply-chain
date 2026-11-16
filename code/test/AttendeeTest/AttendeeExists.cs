@@ -40,7 +40,7 @@ namespace AttendeeTest
                 {
                     ZipArchiveEntry entry = archive.GetEntry("../escaped.txt");
                     Assert.NotNull(entry);
-                    Record.Exception(() => new Attendee().WriteToDirectory(entry, destination));
+                    Assert.Throws<InvalidDataException>(() => new Attendee().WriteToDirectory(entry, destination));
                 }
 
                 Assert.False(File.Exists(escapedPath), "The archive entry must not escape the destination directory.");
